@@ -9,6 +9,7 @@ class R025_SetState extends Component {
   }
 
   StateChange = (flag) => {
+    // eslint-disable-next-line react/no-direct-mutation-state
     if (flag === "direct") this.state.StateString = "리액트";
     if (flag === "setstate") this.setState({ StateString: "리액트" });
   };
