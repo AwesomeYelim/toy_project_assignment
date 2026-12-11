@@ -1,7 +1,15 @@
 import React from "react";
+import type { CartItem as CartItemData } from "clayful/client-js";
 import "./CartItem.css";
 
-function CartItem({ item, buttonHandler, index, deleteItemHandler }) {
+interface CartItemProps {
+  item: CartItemData;
+  index: number;
+  buttonHandler: (type: "plus" | "minus", index: number) => void;
+  deleteItemHandler: (itemId: string, price: number) => void;
+}
+
+function CartItem({ item, buttonHandler, index, deleteItemHandler }: CartItemProps) {
   if (!item.product) return null;
   return (
     <div className="item">

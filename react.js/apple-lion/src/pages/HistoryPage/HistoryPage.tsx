@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import clayful from "clayful/client-js";
+import clayful, { Order } from "clayful/client-js";
 import { Table } from "react-bootstrap";
 
 function HistoryPage() {
-  const [history, setHistory] = useState([]);
+  const [history, setHistory] = useState<Order[]>([]);
 
   useEffect(() => {
     var Order = clayful.Order;
@@ -32,7 +32,7 @@ function HistoryPage() {
       </div>
 
       <br />
-      <Table striped bodered hover size="sm">
+      <Table striped hover size="sm">
         <thead>
             <tr>
                 <th>#</th>

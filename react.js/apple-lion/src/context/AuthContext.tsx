@@ -1,9 +1,16 @@
-import { createContext, useState } from "react";
+import { createContext, useState, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import clayful from "clayful/client-js";
-export const AuthContext = createContext();
+interface AuthContextValue {
+  isAuth: boolean;
+  isAuthenticated: () => void;
+  signOut: () => void;
+}
 
-const AuthContextProvider = ({ children }) => {
+// 기본값은 원래처럼 undefined 다. Provider 안에서만 쓰인다.
+export const AuthContext = createContext<AuthContextValue>(undefined!);
+
+const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const navigate = useNavigate();
   const [isAuth, setIsAuth] = useState(false);
 
@@ -37,7 +44,7 @@ const AuthContextProvider = ({ children }) => {
     navigate("/login");
   };
 
-  const AuthContextData = {
+  const AuthContextData: AuthContextValue = {
     isAuth,
     isAuthenticated,
     signOut,

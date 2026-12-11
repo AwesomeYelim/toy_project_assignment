@@ -2,17 +2,22 @@ import React, { useState, useContext } from "react";
 import "./ProductInfos.css";
 import { AuthContext } from "../../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import clayful from "clayful/client-js";
+import clayful, { Product } from "clayful/client-js";
 import { Alert } from "react-bootstrap";
 
-function ProductInfos({ detail }) {
+interface ProductInfosProps {
+  // 상품 응답 전에는 빈 객체가 넘어온다
+  detail: Partial<Product>;
+}
+
+function ProductInfos({ detail }: ProductInfosProps) {
   const navigate = useNavigate();
   const [count, setCount] = useState(1);
   const [show, setShow] = useState(false);
   const { isAuth } = useContext(AuthContext);
   console.log("detail", detail);
 
-  const handleQuantityClick = (type) => {
+  const handleQuantityClick = (type: "plus" | "miuns") => {
     if (type === "plus") {
       setCount((prev) => prev + 1);
     } else {
@@ -21,7 +26,7 @@ function ProductInfos({ detail }) {
     }
   };
 
-  const handleActionClick = (type) => {
+  const handleActionClick = (type: "cart" | "pay") => {
     if (!isAuth) {
       alert("로그인 해주세요.");
       navigate("/login");
@@ -32,9 +37,9 @@ function ProductInfos({ detail }) {
 
     let payload = {
       product: detail._id,
-      variant: detail.variants[0]._id,
+      variant: detail.variants![0]._id,
       quantity: count,
-      shippingMethod: detail.shipping.methods[0]._id,
+      shippingMethod: detail.shipping!.methods[0]._id,
     };
 
     let options = {
@@ -94,7 +99,7 @@ function ProductInfos({ detail }) {
           -
         </button>
         <br />
-        <h3>총 상품 금액: {detail.price?.original.raw * count}원</h3>
+        <h3>총 상품 금액: {(detail.price?.original.raw ?? NaN) * count}원</h3>
         <br />
         <div
           onClick={() => handleActionClick("cart")}
