@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import GlobalContext from "../context/GlobalContext";
+import GlobalContext, { CalendarEvent } from "../context/GlobalContext";
 
 const labelsClasses = [
   "indigo",
@@ -30,9 +30,9 @@ export default function EventModal() {
       : labelsClasses[0]
   );
 
-  function handleSubmit(e) {
+  function handleSubmit(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
-    const calendarEvent = {
+    const calendarEvent: CalendarEvent = {
       title,
       description,
       label: selectedLabel,

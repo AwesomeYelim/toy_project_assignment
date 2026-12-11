@@ -2,6 +2,7 @@
   "name": "react-js",
   "private": true,
   "workspaces": [
-    "todo-app"
+    "todo-app",
+    "calendar_app"
   ]
 }
