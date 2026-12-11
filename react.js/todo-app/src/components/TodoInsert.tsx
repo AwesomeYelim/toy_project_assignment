@@ -3,19 +3,23 @@ import { MdAdd } from 'react-icons/md';
 import './TodoInsert.scss';
 
 
-const TodoInsert = ({ onInsert }) => {
+interface TodoInsertProps {
+  onInsert: (text: string) => void;
+}
+
+const TodoInsert = ({ onInsert }: TodoInsertProps) => {
   const [value, setValue] = useState('');
 
 
 
-const onChange = useCallback(e => {
+const onChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
   }, []);
 
 
 
 const onSubmit = useCallback(
-    e => {
+    (e: React.FormEvent<HTMLFormElement>) => {
       onInsert(value);
       setValue(''); // value 값 초기화
  

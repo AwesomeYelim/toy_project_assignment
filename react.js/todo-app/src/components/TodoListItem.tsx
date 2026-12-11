@@ -8,7 +8,19 @@ import cn from 'classnames';
 import './TodoListItem.scss';
 
 
-const TodoListItem = ({ todo, onRemove, onToggle }) => {
+export interface Todo {
+  id: number;
+  text: string;
+  checked: boolean;
+}
+
+interface TodoListItemProps {
+  todo: Todo;
+  onRemove: (id: number) => void;
+  onToggle: (id: number) => void;
+}
+
+const TodoListItem = ({ todo, onRemove, onToggle }: TodoListItemProps) => {
   const { id, text, checked } = todo;
 
 

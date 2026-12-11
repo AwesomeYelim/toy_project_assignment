@@ -1,9 +1,16 @@
 import React from 'react';
 import TodoListItem from './TodoListItem';
+import type { Todo } from './TodoListItem';
 import './TodoList.scss';
 
 
-const TodoList = ({ todos, onRemove, onToggle }) => {
+interface TodoListProps {
+  todos: Todo[];
+  onRemove: (id: number) => void;
+  onToggle: (id: number) => void;
+}
+
+const TodoList = ({ todos, onRemove, onToggle }: TodoListProps) => {
   return (
     <div className="TodoList">
       {todos.map(todo => (
