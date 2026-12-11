@@ -1,3 +1,7 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { gsap } from 'gsap';
+
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 
@@ -13,12 +17,14 @@ scene.add(light);
 //전역 변수
 const start_position = 3
 const end_position = -start_position
-const text = document.querySelector('.text')
+const text = document.querySelector<HTMLElement>('.text')!
 const TIMIT_LIMIT = 10
 let gameStat = 'loading'
 let isLookingBackwards = true
 
-function createCube(size, positionX, rotY = 0, color = 0xfbc851) {
+type Size = { w: number; h: number; d: number };
+
+function createCube(size: Size, positionX: number, rotY = 0, color = 0xfbc851): THREE.Mesh {
     const geometry = new THREE.BoxGeometry(size.w, size.h, size.d);
     const material = new THREE.MeshBasicMaterial({ color: color });
     const cube = new THREE.Mesh(geometry, material);
@@ -30,13 +36,16 @@ function createCube(size, positionX, rotY = 0, color = 0xfbc851) {
 
 camera.position.z = 5;
 
-const loader = new THREE.GLTFLoader();
+const loader = new GLTFLoader();
 
-function delay(ms){
+function delay(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 class Doll {
+    // 모델이 로드되기 전에는 비어 있다
+    doll!: THREE.Group;
+
     constructor() {
         loader.load("./doll/scene.gltf", (gltf) => {
             scene.add(gltf.scene);
@@ -45,15 +54,16 @@ class Doll {
             this.doll = gltf.scene;
         })
     }
-    lookBackward() {
+
+    lookBackward(): void {
         gsap.to(this.doll.rotation, { y: -3.15, duration: .45 })
         setTimeout(() => isLookingBackwards = true, 150)
     }
-    lookForward() {
+    lookForward(): void {
         gsap.to(this.doll.rotation, { y: 0, duration: .45 })
         setTimeout(() => isLookingBackwards = false, 450)
     }
-    async start(){
+    async start(): Promise<void> {
          this.lookBackward()
          await delay((Math.random() * 1000) + 1000)
          this.lookForward()
@@ -62,7 +72,7 @@ class Doll {
         }
 }
 
-function createTrack() {
+function createTrack(): void {
     createCube({ w: start_position * 2 + .2, h: 1.5, d: 1 }, 0, 0, 0xe5a716).position.z = -1;
     createCube({ w: .2, h: 1.5, d: 1 }, start_position, -.35)
     createCube({ w: .2, h: 1.5, d: 1 }, end_position, .35)
@@ -70,6 +80,9 @@ function createTrack() {
 createTrack()
 
 class Player {
+    player: THREE.Mesh;
+    playerInfo: { positionX: number; velocity: number };
+
     constructor() {
         const geometry = new THREE.SphereGeometry( .3, 32, 16);
         const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -84,15 +97,15 @@ class Player {
         }
     }
 
-    run(){
+    run(): void {
         this.playerInfo.velocity = .03
     }
 
-    stop(){
+    stop(): void {
         gsap.to(this.playerInfo, {velocity: 0, duration: .1})
     }
 
-    check(){
+    check(): void {
         if(this.playerInfo.velocity > 0 && !isLookingBackwards){
             // alert("You lose ! !")
             text.innerText = 'You lose ! !'
@@ -105,7 +118,7 @@ class Player {
         }
     }
 
-    update(){
+    update(): void {
         this.check()
         this.playerInfo.positionX -= this.playerInfo.velocity
         this.player.position.x = this.playerInfo.positionX
@@ -116,7 +129,7 @@ class Player {
 const player = new Player()
 let doll = new Doll()
 
-async function init(){
+async function init(): Promise<void> {
     await delay(500)
     text.innerText = "Starting in 3"
     await delay(500)
@@ -128,7 +141,7 @@ async function init(){
     startGame()
 }
 
-function startGame(){
+function startGame(): void {
     gameStat = 'started'
     let prograssBar = createCube({w: 5, h: .1,d: 1}, 0)
     prograssBar.position.y = 3.35
@@ -148,7 +161,7 @@ setTimeout(() => {
     doll.start();
 }, 1000);
 
-function animate() {
+function animate(): void {
     if(gameStat == 'over') return
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
@@ -158,7 +171,7 @@ animate();
 
 window.addEventListener('resize', onWindowResize, false);
 
-function onWindowResize() {
+function onWindowResize(): void {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
