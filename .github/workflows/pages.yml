@@ -1,0 +1,56 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build site
+        run: |
+          set -euo pipefail
+          # 포트폴리오와 포트폴리오가 링크하는 프로젝트만 올린다
+          for dir in \
+            about_me/PORTFOLIO \
+            typescript/GENTLEMONSTER typescript/CROWCANYON typescript/SHAKESHACK \
+            css_as/LUSH else_library/DINOSAUR \
+            three.js/LEGOGAME three.js/Squidgame
+          do
+            mkdir -p "_site/$dir"
+            if [ -f "$dir/vite.config.ts" ]; then
+              (cd "$dir" && yarn install --frozen-lockfile && yarn build)
+              cp -r "$dir/dist/." "_site/$dir/"
+            else
+              cp -r "$dir/." "_site/$dir/"
+            fi
+          done
+          echo '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=about_me/PORTFOLIO/"><title>PORTFOLIO</title>' > _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
