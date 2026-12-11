@@ -1,9 +1,14 @@
-import dayjs from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import React, { useContext, useState, useEffect } from "react";
-import GlobalContext from "../context/GlobalContext";
+import GlobalContext, { CalendarEvent } from "../context/GlobalContext";
 
-export default function Day({ day, rowIdx }) {
-  const [dayEvents, setDayEvents] = useState([]);
+interface DayProps {
+  day: Dayjs;
+  rowIdx: number;
+}
+
+export default function Day({ day, rowIdx }: DayProps) {
+  const [dayEvents, setDayEvents] = useState<CalendarEvent[]>([]);
   const {
     setDaySelected,
     setShowEventModal,

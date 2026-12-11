@@ -4,10 +4,17 @@ import React, {
   useReducer,
   useMemo,
 } from "react";
-import GlobalContext from "./GlobalContext";
+import GlobalContext, {
+  CalEventAction,
+  CalendarEvent,
+  Label,
+} from "./GlobalContext";
 import dayjs from "dayjs";
 
-function savedEventsReducer(state, { type, payload }) {
+function savedEventsReducer(
+  state: CalendarEvent[],
+  { type, payload }: CalEventAction
+): CalendarEvent[] {
   switch (type) {
     case "push":
       return [...state, payload];
@@ -21,19 +28,25 @@ function savedEventsReducer(state, { type, payload }) {
       throw new Error();
   }
 }
-function initEvents() {
+function initEvents(): CalendarEvent[] {
   const storageEvents = localStorage.getItem("savedEvents");
-  const parsedEvents = storageEvents ? JSON.parse(storageEvents) : [];
+  const parsedEvents: CalendarEvent[] = storageEvents ? JSON.parse(storageEvents) : [];
   return parsedEvents;
 }
 
-export default function ContextWrapper(props) {
+interface ContextWrapperProps {
+  children: React.ReactNode;
+}
+
+export default function ContextWrapper(props: ContextWrapperProps) {
   const [monthIndex, setMonthIndex] = useState(dayjs().month());
-  const [smallCalendarMonth, setSmallCalendarMonth] = useState(null);
+  const [smallCalendarMonth, setSmallCalendarMonth] = useState<number | null>(null);
   const [daySelected, setDaySelected] = useState(dayjs());
   const [showEventModal, setShowEventModal] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState(null);
-  const [labels, setLabels] = useState([]);
+  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(
+    null
+  );
+  const [labels, setLabels] = useState<Label[]>([]);
   const [savedEvents, dispatchCalEvent] = useReducer(
     savedEventsReducer,
     [],
@@ -81,7 +94,7 @@ export default function ContextWrapper(props) {
     }
   }, [showEventModal]);
 
-  function updateLabel(label) {
+  function updateLabel(label: Label) {
     setLabels(
       labels.map((lbl) => (lbl.label === label.label ? label : lbl))
     );

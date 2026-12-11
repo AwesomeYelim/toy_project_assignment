@@ -1,6 +1,6 @@
-import dayjs from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 
-export function getMonth(month = dayjs().month()) {
+export function getMonth(month: number = dayjs().month()): Dayjs[][] {
   month = Math.floor(month);
   const year = dayjs().year();
   const firstDayOfTheMonth = dayjs(new Date(year, month, 1)).day();
