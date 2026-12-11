@@ -1,12 +1,12 @@
 const menuItems = document.querySelectorAll<HTMLElement>("#menu li");
 const sections = document.querySelectorAll<HTMLElement>("section");
 
-// 창 높이 (jQuery $(window).height() 와 같은 값)
+// 창 높이 (스크롤바를 뺀 값)
 function windowHeight(): number {
   return document.documentElement.clientHeight;
 }
 
-// 스크롤 이동 (jQuery animate 처럼 앞 이동이 끝난 뒤 차례로, swing 곡선)
+// 스크롤 이동 (앞 이동이 끝난 뒤 차례로, swing 곡선)
 let scrollQueue: Promise<void> = Promise.resolve();
 function scrollToY(target: number, duration: number): void {
   scrollQueue = scrollQueue.then(

@@ -5,7 +5,7 @@ type Side = "left" | "right" | "top" | "bottom";
 const articles = document.querySelectorAll<HTMLElement>("section article");
 const menuItems = document.querySelectorAll<HTMLElement>(".menu li");
 
-// 스크롤 이동 (jQuery animate 의 swing 과 같은 곡선)
+// 스크롤 이동 (swing 곡선)
 let scrollFrame = 0;
 function scrollToY(target: number, duration: number): void {
   cancelAnimationFrame(scrollFrame);
