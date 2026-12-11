@@ -5,7 +5,8 @@
     "todo-app",
     "calendar_app",
     "news-viewer",
-    "apple-lion"
+    "apple-lion",
+    "react200"
   ],
   "resolutions": {
     "@types/react": "^18.3.12"

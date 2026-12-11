@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // 다른 워크스페이스의 react-router 6(자체 타입)이 루트에 올라가 있어, 이 앱이 쓰는 v5 타입으로 고정한다
+    "paths": {
+      "react-router": ["../node_modules/@types/react-router"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
