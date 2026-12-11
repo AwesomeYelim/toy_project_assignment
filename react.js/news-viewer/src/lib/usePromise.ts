@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, DependencyList } from 'react';
 
-export default function usePromise(promiseCreator, deps) {
+export default function usePromise<T>(
+  promiseCreator: () => Promise<T>,
+  deps: DependencyList,
+): [boolean, T | null, unknown] {
   // 로딩중 / 완료 / 실패에 대한 상태 관리
   const [loading, setLoading] = useState(false);
-  const [resolved, setResolved] = useState(null);
-  const [error, setError] = useState(null);
+  const [resolved, setResolved] = useState<T | null>(null);
+  const [error, setError] = useState<unknown>(null);
 
   useEffect(() => {
     const process = async () => {
