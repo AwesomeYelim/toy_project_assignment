@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import clayful from "clayful/client-js";
+import clayful, { Product } from "clayful/client-js";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col"; // import Productinfos from "./Sections/Productinfos";
 import ProductInfos from "./Sections/ProductInfos";
 
 function DetailProductPage() {
   const params = useParams();
-  const productId = params.productId;
-  const [item, setItem] = useState({});
+  // /product/:productId 라우트에서만 렌더된다
+  const productId = params.productId!;
+  // 응답 전에는 원래처럼 빈 객체다
+  const [item, setItem] = useState<Partial<Product>>({});
 
   useEffect(() => {
     let Product = clayful.Product;
@@ -46,7 +48,7 @@ function DetailProductPage() {
           <ProductInfos detail={item} />
         </Col>
       </Row>
-      <div dangerouslySetInnerHTML={{ __html: item.description }} />
+      <div dangerouslySetInnerHTML={{ __html: item.description ?? "" }} />
     </div>
   );
 }

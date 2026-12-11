@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
-import clayful from "clayful/client-js";
+import clayful, { Cart as CartData } from "clayful/client-js";
 import { useNavigate } from "react-router-dom";
 import "./CartPage.css";
 import CartItem from "./Sections/CartItem";
 
 function CartPage() {
   const navigate = useNavigate();
-  const [cart, setCart] = useState({});
+  // 응답 전에는 원래처럼 빈 객체다
+  const [cart, setCart] = useState<Partial<CartData>>({});
   let Cart = clayful.Cart;
 
   let options = {
@@ -26,7 +27,7 @@ function CartPage() {
     });
   }, []);
 
-  const updateItemData = (itemId, quantity) => {
+  const updateItemData = (itemId: string, quantity: number) => {
     let payload = {
       quantity,
     };
@@ -40,13 +41,14 @@ function CartPage() {
     });
   };
 
-  const buttonHandler = (type, index) => {
+  const buttonHandler = (type: "plus" | "minus", index: number) => {
     console.log('cart', {...cart})
-    let newCart = { ...cart };
+    // 렌더된 항목의 버튼에서만 불리므로 items·total 은 이미 받아 온 상태다
+    let newCart = { ...cart } as CartData;
 
     if (type === "plus") {
 
-    const price = cart.items[index].price.original.raw / cart.items[index].quantity.raw;
+    const price = cart.items![index].price.original.raw / cart.items![index].quantity.raw;
       // 해당 아이템 가격 변경
       newCart.items[index].price.original.raw += price;
       // 전체 아이템 가격 변경
@@ -57,7 +59,7 @@ function CartPage() {
     } else {
       if (newCart.items[index].quantity.raw === 1) return;
 
-      const price = cart.items[index].price.original.raw / cart.items[index].quantity.raw;
+      const price = cart.items![index].price.original.raw / cart.items![index].quantity.raw;
       newCart.total.amount.raw -= price ;
       newCart.items[index].price.original.raw -= price;
       newCart.items[index].quantity.raw -= 1;
@@ -66,15 +68,15 @@ function CartPage() {
     setCart(newCart);
   };
 
-const removeItemFromState = (itemId, price) => {
-    let newCart = {...cart};
+const removeItemFromState = (itemId: string, price: number) => {
+    let newCart = {...cart} as CartData;
     let filteredItems = newCart.items.filter(item => item._id !== itemId);
     newCart.items = filteredItems;
     newCart.total.amount.raw = newCart.total.amount.raw - price;
     setCart(newCart);
 }
 
-  const deleteItemHandler = (itemId, price) => {
+  const deleteItemHandler = (itemId: string, price: number) => {
     Cart.deleteItemForMe(itemId, options, function(err, result) {
 
         if (err) {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import clayful from "clayful/client-js";
+import clayful, { Product as ProductData } from "clayful/client-js";
 
 import appletv from "../../Images/icons/apple-tv-logo.png";
 import banker from "../../Images/home/banker.png";
@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 
 function LandingPage() {
   let Product = clayful.Product;
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState<ProductData[]>([]);
 
   useEffect(() => {
     let options = {

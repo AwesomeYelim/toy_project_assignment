@@ -4,7 +4,8 @@
   "workspaces": [
     "todo-app",
     "calendar_app",
-    "news-viewer"
+    "news-viewer",
+    "apple-lion"
   ],
   "resolutions": {
     "@types/react": "^18.3.12"

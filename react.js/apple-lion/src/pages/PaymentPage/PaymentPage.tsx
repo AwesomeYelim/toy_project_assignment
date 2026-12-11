@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
-import clayful from "clayful/client-js";
+import clayful, {
+  Cart as CartData,
+  PaymentMethod,
+} from "clayful/client-js";
+import type { OnCompleteParams } from "@actbase/react-daum-postcode/lib/types";
 import "./PaymentPage.css";
 import { useNavigate } from "react-router-dom";
 import PostCodeModal from "../../components/PostCodeModal";
@@ -9,22 +13,43 @@ var options = {
 };
 var Cart = clayful.Cart;
 
+interface UserInfo {
+  mobile: string;
+  full: string;
+  // 원래 코드가 주문 payload 에 읽지만 어디서도 채우지 않는다(항상 undefined)
+  phone?: string;
+}
+
+interface Address {
+  // 다음 우편번호 응답의 zonecode 는 타입상 number
+  postCode: string | number;
+  state: string | undefined;
+  city: string;
+  address1: string;
+  address2: string;
+  country: string;
+}
+
+// 원래 코드가 sido 대신 존재하지 않는 side 를 읽는다(항상 undefined)
+type PostcodeData = OnCompleteParams & { side?: string };
+
 function PaymentPage() {
   const navigate = useNavigate();
-  const [cart, setCart] = useState({});
-  const [paymentMethods, setPaymentMethods] = useState([]);
+  // 응답 전에는 원래처럼 빈 객체다
+  const [cart, setCart] = useState<Partial<CartData>>({});
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
 
-  const [recvUserInfo, setRecvUserInfo] = useState({
+  const [recvUserInfo, setRecvUserInfo] = useState<UserInfo>({
     mobile: "",
     full: "",
   });
 
-  const [sendUserInfo, setSendUserInfo] = useState({
+  const [sendUserInfo, setSendUserInfo] = useState<UserInfo>({
     mobile: "",
     full: "",
   });
 
-  const [address, setAddress] = useState({
+  const [address, setAddress] = useState<Address>({
     postCode: "",
     state: "",
     city: "",
@@ -71,7 +96,7 @@ function PaymentPage() {
     });
   };
 
-  const handleSendChange = (e) => {
+  const handleSendChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setSendUserInfo((prevState) => ({
       ...prevState,
@@ -79,7 +104,7 @@ function PaymentPage() {
     }));
   };
 
-  const handleRecvChange = (e) => {
+  const handleRecvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setSendUserInfo((prevState) => ({
       ...prevState,
@@ -87,7 +112,7 @@ function PaymentPage() {
     }));
   };
 
-  const handleCheckboxClick = (e) => {
+  const handleCheckboxClick = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (isChecked) {
       setIsChecked(false);
       setRecvUserInfo({
@@ -103,7 +128,7 @@ function PaymentPage() {
     }
   };
 
-  const handleCompletePaymentClick = (e) => {
+  const handleCompletePaymentClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     var Customer = clayful.Customer;
 
     let body = {
@@ -121,9 +146,10 @@ function PaymentPage() {
 
       console.log(data);
 
-      let items = [];
-      cart.items.map((item) => {
-        let itemVariable = {};
+      let items: object[] = [];
+      // 장바구니를 받아 온 뒤 누르는 버튼이라 items·currency 는 있다고 본다(원래 코드도 검사 없음)
+      cart.items!.map((item) => {
+        let itemVariable: Record<string, unknown> = {};
         itemVariable.bundleItems = item.bundleItems;
         itemVariable.product = item.product._id;
         itemVariable.quantity = item.quantity.raw;
@@ -135,7 +161,7 @@ function PaymentPage() {
 
       let payload = {
         items,
-        currency: cart.currency.payment.code,
+        currency: cart.currency!.payment.code,
         paymentMethod,
         address: {
           shipping: {
@@ -192,7 +218,7 @@ function PaymentPage() {
     });
   };
 
-  const handleCompletePostCode = (data) => {
+  const handleCompletePostCode = (data: PostcodeData) => {
     let fullAddress = data.address;
     let extraAddress = "";
 
@@ -216,7 +242,7 @@ function PaymentPage() {
     }));
   };
 
-  const handleAddress2Change = (e) => {
+  const handleAddress2Change = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAddress((prevState) => ({
       ...prevState,
       address2: e.target.value,
@@ -236,7 +262,7 @@ function PaymentPage() {
             결제
           </div>
           <div style={{ width: "50%", display: "flex", justifyContent: "end" }}>
-            주문 총 가격: {cart.total?.amount.raw + 3000}원 (3000원 배송비)
+            주문 총 가격: {(cart.total?.amount.raw ?? NaN) + 3000}원 (3000원 배송비)
           </div>
         </div>
 
