@@ -1,5 +1,5 @@
 import "./App.css";
-import { useForm } from "react-hook-form";
+import { FieldValues, useForm } from "react-hook-form";
 
 function App() {
   const {
@@ -9,7 +9,7 @@ function App() {
     getValues
   } = useForm();
 
-  const onSubmit = (data: any) => {
+  const onSubmit = (data: FieldValues) => {
     console.log(data);
   };
   return (

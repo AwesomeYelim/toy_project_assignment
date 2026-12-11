@@ -6,7 +6,8 @@
     "calendar_app",
     "news-viewer",
     "apple-lion",
-    "react200"
+    "react200",
+    "react-hook-form"
   ],
   "resolutions": {
     "@types/react": "^18.3.12"
