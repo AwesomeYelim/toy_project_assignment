@@ -2,9 +2,10 @@ import React, { useState, useRef, useCallback } from "react";
 import TodoTemplate from "./components/TodoTemplate";
 import TodoInsert from "./components/TodoInsert";
 import TodoList from "./components/TodoList";
+import type { Todo } from "./components/TodoListItem";
 
 const App = () => {
-  const [todos, setTodos] = useState([
+  const [todos, setTodos] = useState<Todo[]>([
     {
       id: 1,
       text: "리액트의 기초 알아보기",
@@ -28,8 +29,8 @@ const App = () => {
   const nextId = useRef(4);
 
   const onInsert = useCallback(
-    text => {
-      const todo = {
+    (text: string) => {
+      const todo: Todo = {
         id: nextId.current,
         text,
         checked: false,
@@ -41,14 +42,14 @@ const App = () => {
   );
 
 const onRemove = useCallback(
-  id => {
+  (id: number) => {
     setTodos(todos.filter(todo => todo.id !== id));
   },
   [todos],
 );
 
 const onToggle = useCallback(
-  id => {
+  (id: number) => {
     setTodos(
       todos.map(todo =>
         todo.id === id ? { ...todo, checked: !todo.checked } : todo,
