@@ -1,10 +1,22 @@
-const intro = document.querySelector('.intro');
-const video = intro.querySelector('video');
-const text = intro.querySelector('h1');
+import * as ScrollMagic from 'scrollmagic';
+import 'scrollmagic/scrollmagic/uncompressed/plugins/animation.gsap.js';
+import 'scrollmagic/scrollmagic/uncompressed/plugins/debug.addIndicators.js';
+import { TweenMax } from 'gsap';
+
+// animation.gsap 플러그인이 Scene 에 붙이는 메서드(@types/scrollmagic 에 없음)
+declare module 'scrollmagic' {
+    interface Scene {
+        setTween(tween: gsap.Animation): Scene;
+    }
+}
+
+const intro = document.querySelector<HTMLElement>('.intro')!;
+const video = intro.querySelector('video')!;
+const text = intro.querySelector('h1')!;
 const menu = intro.querySelector('ul li');
 
 //섹션 끝
-const section = document.querySelector('section');
+const section = document.querySelector('section')!;
 const end = section.querySelector('h1');
 
 //스크롤 매직~
@@ -16,11 +28,11 @@ let scene = new ScrollMagic.Scene({
     triggerElement: intro,
     triggerHook: 0
 })
-    .addIndicators()
+    .addIndicators!()
     .setPin(intro)
     .addTo(controller);
 
- 
+
 
 //텍스트 애니메이션
 const textAnim = TweenMax.fromTo(text, 1.5, { opacity: 1 }, { opacity: 0 });
@@ -41,7 +53,7 @@ let accelamount = 0.4;
 let scrollpos = 0;
 let delay = 0;
 
-scene.on('update', e => {
+scene.on('update', (e: ScrollMagic.UpdateEvent) => {
     scrollpos = e.scrollPos / 1000;
 });
 
@@ -54,17 +66,17 @@ setInterval(() => {
 // 공룡 클릭시
 
 
-let dinosaur1 = document.querySelector('.dinosaur1')
-let d_text1 = document.querySelector('.d_text1')
-let video_d1 = document.querySelector('.v_dino1')
+let dinosaur1 = document.querySelector('.dinosaur1')!
+let d_text1 = document.querySelector('.d_text1')!
+let video_d1 = document.querySelector('.v_dino1')!
 
-let dinosaur2 = document.querySelector('.dinosaur2')
-let d_text2 = document.querySelector('.d_text2')
-let video_d2 = document.querySelector('.v_dino2')
+let dinosaur2 = document.querySelector('.dinosaur2')!
+let d_text2 = document.querySelector('.d_text2')!
+let video_d2 = document.querySelector('.v_dino2')!
 
-let dinosaur3 = document.querySelector('.dinosaur3')
-let d_text3 = document.querySelector('.d_text3')
-let video_d3 = document.querySelector('.v_dino3')
+let dinosaur3 = document.querySelector('.dinosaur3')!
+let d_text3 = document.querySelector('.d_text3')!
+let video_d3 = document.querySelector('.v_dino3')!
 
 function Click1(){
     video_d1.classList.toggle('on')
