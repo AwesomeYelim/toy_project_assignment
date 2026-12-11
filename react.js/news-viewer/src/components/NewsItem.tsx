@@ -31,7 +31,18 @@ const NewsItemBlock = styled.div`
     margin-top: 3rem;
   }
 `;
-const NewsItem = ({ article }) => {
+export interface Article {
+  title: string;
+  description: string | null;
+  url: string;
+  urlToImage: string | null;
+}
+
+interface NewsItemProps {
+  article: Article;
+}
+
+const NewsItem = ({ article }: NewsItemProps) => {
   const { title, description, url, urlToImage } = article;
   return (
     <NewsItemBlock>

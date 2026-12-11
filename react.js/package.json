@@ -3,6 +3,10 @@
   "private": true,
   "workspaces": [
     "todo-app",
-    "calendar_app"
-  ]
+    "calendar_app",
+    "news-viewer"
+  ],
+  "resolutions": {
+    "@types/react": "^18.3.12"
+  }
 }

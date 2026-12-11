@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import NewsItem from './NewsItem';
+import type { Article } from './NewsItem';
 import axios from 'axios';
 import usePromise from '../lib/usePromise';
 
@@ -17,10 +18,18 @@ const NewsListBlock = styled.div`
   }
 `;
 
-const NewsList = ({ category }) => {
+interface NewsResponse {
+  articles: Article[];
+}
+
+interface NewsListProps {
+  category: string;
+}
+
+const NewsList = ({ category }: NewsListProps) => {
   const [loading, response, error] = usePromise(() => {
     const query = category === 'all' ? '' : `&category=${category}`;
-    return axios.get(
+    return axios.get<NewsResponse>(
       `https://newsapi.org/v2/top-headlines?country=kr${query}&apiKey=70137ebed3764ef9a6cd646cfe9d7702`,
     );
   }, [category]);
