@@ -2,19 +2,6 @@
     let scrollTop = 0;
     let bar;
 
-    function copyClipboard(num) {
-      const t = document.createElement("textarea");
-      document.body.appendChild(t);
-      t.value = num;
-      t.select();
-      document.execCommand("copy");
-      document.body.removeChild(t);
-    }
-    function copy(){
-      copyClipboard("010-0000-0000");
-      alert('Copied!');
-    }
-
     window.onload = function(){
       bar = document.getElementsByClassName("bar")[0];
     }
